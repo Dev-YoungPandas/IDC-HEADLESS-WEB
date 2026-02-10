@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'RemixaTest';
+  src: url(../public/fonts/RemixaTest-Regular-BF649a5c12202eb-2.ttf);
+}
+
+
+@font-face {
+  font-family: 'mo4';
+  src: url(../public/fonts/mo4-1.ttf);
+}
+
+@font-face {
+  font-family: 'me2';
+  src: url(../public/fonts/me2-1.ttf);
+}
+
+@font-face {
+  font-family: 'polysans';
+  src: url(../public/fonts/PolySans-Neutral.ttf);
+}
+
+@font-face {
+  font-family: 'FormaDJRBanner';
+  src: url(../public/fonts/FormaDJRBanner-Medium-Testing-1.woff);
+}
