@@ -102,3 +102,29 @@ const DanMaxPage = () => {
 };
 
 export default DanMaxPage;
+
+
+
+
+
+
+
+// Hero text animation with traffic light pattern
+(function() {
+  function setupAnimation() {
+    var tl = gsap.timeline();
+    tl.fromTo(".camilla-text", 
+        { y: 100, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1, delay: 0.4 }
+    );
+  }
+  
+  // Use the traffic light pattern for compatibility
+  if (window.animationOrder && window.animationOrder.domReady) {
+    setTimeout(setupAnimation, 200); // Using 200ms delay for hero elements
+  } else {
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(setupAnimation, 200);
+    });
+  }
+})();

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { FiArrowUpRight } from "react-icons/fi";
 
+import Marquee from "react-fast-marquee";
+import gsap from 'gsap';
 
 const DanMaxPage = () => {
     const [pageData, setPageData] = useState(null);
@@ -83,6 +85,25 @@ const DanMaxPage = () => {
         fetchDanPage();
     }, []);
 
+    useEffect(() => {
+        gsap.fromTo(".photographer-name",
+            {
+                y: 100,
+                opacity: 0,
+                color:"white"
+            },
+            {
+                y: 0,
+                color:"red",
+
+                opacity: 1,
+                duration: 1,
+                delay: 1
+            }
+
+        )
+    }, [])
+
     // Loading State
     if (loading) {
         return (
@@ -134,7 +155,7 @@ const DanMaxPage = () => {
                 {/* Content Overlay */}
                 <div className='z-20 flex flex-col justify-between relative top-[10vmax] w-full h-[42vmax]'>
                     {/* Photographer Name */}
-                    <h1 className='text-[6vmax] ml-[3vmax] mix-blend-difference font-bold uppercase text-white relative'>
+                    <h1 className='photographer-name text-[6vmax] ml-[3vmax] mix-blend-difference font-bold uppercase text-white relative'>
                         {dan.photographerName || 'Dan Max'}
                     </h1>
 
@@ -349,18 +370,26 @@ const DanMaxPage = () => {
 
 
                 <div className='w-full   mt-[20vw] '>
-                    <div className='w-[40vmax] ml-[22vw] '>
+                    <div className='w-[50vmax]  ml-[22vw] '>
                         <p className='font-[600] uppercase mb-[1.2vmax] text-[1.3vw] text-[#D1D1D1] mix-blend-exclusion font-[RemixaTest]'>WHAT CLIENT SAY</p>
 
-                        <h1 className='text-[4.5vw] mt-[1.2vmax] mb-[1vmax] font-[RemixaTest] uppercase text-black leading-[1] font-[900] '>TESTIMONIALS</h1>
+                        <h1 className='text-[4.5vw] mt-[2vmax] mb-[1vmax] font-[RemixaTest] uppercase text-black leading-[1] font-[900] '>TESTIMONIALS</h1>
 
-                        <h6 className='font-[mo4] mb-[1.2vmax] text-[1.6vw] font-[400] leading-[1.1em]  tracking-[-0.03px]  '>
+                        <img className='h-[3vmax] mt-[3vmax]' src="/49-1.png" alt="49 images" />
+                        <h6 className='font-[mo4] mb-[1.2vmax] mt-[1.5vmax] text-[1.6vw] font-[400] leading-[1.1em]  tracking-[-0.03px]  '>
                             Maxy is a people guy. Put him with a CEO of a large corporate or the farm hand from Waikikamukau and you’ll get the same great result. His effortless technical ability and eye for a beautiful frame make capturing the authentic spirit of the people and places he visits seem easy. I’ve shot with Maxy across the world and under some of the most incredibly challenging situations, he has always found solves and the results have always been beyond expectations.                        </h6>
 
-                        <p className='font-[600]  uppercase text-[1.1vw] mix-blend-exclusion text-[#A8A8A8] font-[RemixaTest]'>
-                            - {dan.photographerName}
 
-                        </p>
+                        <div className='mt-[3vw]'>
+
+                            <p className='font-[600]  uppercase text-[1.1vw] mix-blend-exclusion text-[#A8A8A8] font-[RemixaTest]'>
+                                - Mick stalker
+                            </p>
+                            <h6 className='font-[mo4] text-black text-[0.9vw] font-[500] uppercase leading-[1.2em]'>
+                                SENIOR CREATIVE DIRECTOR
+                            </h6>
+                        </div>
+
                     </div>
 
 
@@ -369,10 +398,25 @@ const DanMaxPage = () => {
 
 
 
+
+
+
             </div>
 
             {/* Section 3 */}
-            <div className='w-full h-[100vh] bg-blue-300 flex items-center justify-center'>
+            <div className='w-full h-[70vh] relative bg-blue-300 flex items-start pt-[5vmax]'>
+
+                <Marquee className='font-[RemixaTest]  w-full font-[900] text-[4vmax]'>REQUEST PORTFOLIO</Marquee>
+                <Marquee className='font-[RemixaTest] w-full font-[900] text-[4vmax]'>REQUEST PORTFOLIO</Marquee>
+
+                <img className='w-full h-full object-cover absolute top-0' src="https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" />
+
+
+            </div>
+
+
+            <div className='w-full h-[90vh] bg-red-300 flex items-center justify-center'>
+
 
             </div>
         </div>

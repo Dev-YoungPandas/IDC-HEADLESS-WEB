@@ -1,3 +1,34 @@
+/* CRITICAL: Add these styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Remove all default smooth scroll */
+html {
+  scroll-behavior: auto !important;
+}
+
+body {
+  overflow-x: hidden;
+}
+
 @import "tailwindcss";
 
 @font-face {
@@ -25,3 +56,6 @@
   font-family: 'FormaDJRBanner';
   src: url(../public/fonts/FormaDJRBanner-Medium-Testing-1.woff);
 }
+
+
+
