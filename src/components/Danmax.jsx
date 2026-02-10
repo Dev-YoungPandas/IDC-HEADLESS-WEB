@@ -9,7 +9,7 @@ const DanMaxPage = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    useEffect(() => {
+     useEffect(() => {
         const fetchDanPage = async () => {
             const query = `
         query GetDanPage {
@@ -43,28 +43,30 @@ const DanMaxPage = () => {
                  id
                  sourceUrl
                 }
-
                  section2Image2{
                    id
                   sourceUrl
                      }
               section2Image3{
-        id
-        sourceUrl
-        
-      }
-      section2Image4{
-        id
-        sourceUrl
-        
-      }
+                id
+                sourceUrl
+              }
+              section2Image4{
+                id
+                sourceUrl
+              }
             }
           }
         }
       `;
 
             try {
-                const response = await fetch('https://idc.co.nz/headless/graphql', {
+                // ✅ CHANGE: Apne Vercel API route ko use karo
+                const apiUrl = process.env.NODE_ENV === 'production' 
+                    ? '/api/graphql'  // Production mein
+                    : 'https://idc.co.nz/headless/graphql'; // Development mein
+
+                const response = await fetch(apiUrl, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
